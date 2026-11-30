@@ -2,6 +2,8 @@
 
 A minimal Lovelace card that shows which appliances ran today on a 00:00–24:00 axis: one row per appliance with its icon, a bar for each run, and today's energy. Tap a row for energy, run time, number of runs, average power and every run, with a link to the energy sensor's history.
 
+![Hass-intel timeline card](screenshot.png)
+
 It reads `sensor.hass_intel_energy_timeline`, which [hass-intel](https://github.com/greberg) publishes from its energy model (NILM, version 0.4.0 or later). The card has no dependencies.
 
 ## Install with HACS
