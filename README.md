@@ -22,7 +22,12 @@ min_probability: 0.4                         # hide runs the model is less sure 
 group: true                                  # one row per group, e.g. an induction hob
 show_unknown: false                          # row for loads the model couldn't identify
 show_idle: false                             # also list appliances that didn't run
+feedback: true                               # ✓ / ✎ / ✗ per run, to teach the model
 ```
+
+## Teaching the model
+
+Open a row and each run has three buttons: ✓ (right), ✎ (it was another appliance, picked from a list) and ✗ (not one of the appliances). The card fires the Home Assistant event `hass_intel_feedback` with `{event_id, label}`, and hass-intel (0.5.0 or later) learns from it: real power, spread, duration and time of day per appliance, and hidden signatures for recurring loads that aren't any of them. Labelled runs show "rätt" or what the model first thought, with an undo button. Firing events needs an admin user.
 
 ## Data format
 
@@ -41,4 +46,4 @@ The sensor's state is the number of runs today. Its attributes:
 }
 ```
 
-`s` and `e` are minutes after midnight, `w` the power in W, `p` the model's probability, and `"on": true` marks a run still in progress. Each appliance's history link opens `sensor.<id>_energy`.
+`s` and `e` are minutes after midnight, `w` the power in W, `p` the model's probability, and `"on": true` marks a run still in progress, `id` is the event id for feedback, `lbl` the user's label (`"none"` = not an appliance) and `was` the model's pick when the label differs. Each appliance's history link opens `sensor.<id>_energy`.
